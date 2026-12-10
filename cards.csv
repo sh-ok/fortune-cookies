@@ -1,0 +1,51 @@
+id,category,ru,cs
+1,ded_moroz_gift,Ух ты! Ты получаешь подарок просто так от Деда Мороза! Ты сегодня явно в списке любимчиков!,Jé! Děda Mráz ti dává dárek jen tak! Dneska tě má očividně na seznamu oblíbenců!
+2,ded_moroz_gift,Вот это удача! Дед Мороз лично приготовил для тебя подарок!,Takové štěstí! Děda Mráz ti osobně nachystal dárek!
+3,ded_moroz_gift,Сегодня можно ничего не делать и просто получать подарки. Забирай свой!,Dneska můžeš jen tak dostávat dárky. Tady máš ten svůj!
+4,ded_moroz_gift,"Дед Мороз решил, что ты слишком хорошо себя вела в этом году. Получай подарок!","Děda Mráz usoudil, že jsi letos byla až moc hodná. Tady máš dárek!"
+5,ded_moroz_gift,Новогоднее чудо случилось! Тебе полагается подарок!,Novoroční zázrak je tady! Čeká na tebe dárek!
+6,ded_moroz_gift,Ты поймала золотую снежинку! Получай свой сюрприз!,Chytila jsi zlatou sněhovou vločku! Tady máš překvapení!
+7,ded_moroz_gift,"Без конкурсов, без заданий, без вопросов. Просто подарок!","Bez soutěží, bez úkolů, bez otázek. Prostě dárek!"
+8,ded_moroz_gift,Дед Мороз сегодня щедрый. И ты попала под раздачу!,Děda Mráz má dneska štědrou náladu. A rozdává i tobě!
+9,ded_moroz_gift,Поздравляем! Тебе достался секретный подарок!,Gratulujeme! Čeká na tebe tajný dárek!
+10,ded_moroz_gift,Ты официально любимая внучка Деда Мороза. Забирай заслуженный подарок!,Oficiálně jsi oblíbená vnučka Dědy Mráze. Vyzvedni si zasloužený dárek!
+11,komparz_gift,"Вау, счастливчик! Ты получаешь ваучер от нашей замечательной массовки!","Páni, ty máš ale štěstí! Naše skvělá Massovka ti věnuje poukaz!"
+12,komparz_gift,Сегодня удача на твоей стороне! Массовка дарит тебе подарок!,Dneska je štěstí na tvé straně! Massovka ti věnuje dárek!
+13,komparz_gift,Тебе выпал счастливый билет! Забирай свой ваучер!,Padl na tebe šťastný los! Vyzvedni si svůj poukaz!
+14,komparz_gift,"Снегурочка шепнула массовке, что ты заслуживаешь подарка. И вот он!","Sněhurka pošeptala Massovce, že si zasloužíš dárek. A tady je!"
+15,komparz_gift,Новогодняя лотерея решила тебя порадовать! Получай сюрприз от массовки!,Novoroční loterie se rozhodla udělat ti radost! Tady máš překvapení od Massovky!
+16,komparz_gift,Ты оказалась в числе избранных! Массовка приготовила для тебя подарок!,Patříš mezi vyvolené! Massovka ti nachystal dárek!
+17,komparz_gift,"Сегодня ты не просто гостья, а настоящая счастливица! Забирай ваучер!",Dneska jsi host večírku a k tomu ještě šťastná výherkyně! Vyzvedni si poukaz!
+18,komparz_gift,Волшебная ёлка передаёт тебе привет и подарок от массовки!,Kouzelný stromeček tě zdraví a posílá ti dárek od Massovky!
+19,komparz_gift,"Дед Мороз немного устал, поэтому передал тебе подарок через массовку!","Děda Mráz je trochu unavený, tak ti dárek posílá přes Massovku!"
+20,komparz_gift,Бинго! Ты выиграла новогодний приз от нашей массовки!,Bingo! Vyhrála jsi novoroční cenu od naší Massovky!
+21,prediction,В следующем году тебя ждёт большая любовь. С хорошим кофе по утрам!,Příští rok tě čeká velká láska. Ke skvělé ranní kávě!
+22,prediction,"Звёзды говорят, что в 2027 году ты наконец-то разберёшься со всеми своими планами. Правда, появятся новые.","Hvězdy říkají, že si v roce 2027 konečně uděláš pořádek ve všech svých plánech. Jenže pak přijdou další."
+23,prediction,Вы научитесь говорить «нет» рабочим чатам в выходные — и мир почему-то не рухнет.,Naučíte se o víkendech říkat pracovním chatům „ne“ a svět se kupodivu nezboří.
+24,prediction,"В новом году тебя ждёт путешествие. Возможно, даже дальше, чем иммиграционка, которая находится на краю света.","V novém roce tě čeká cesta. Možná ještě dál než na imigrační úřad, který je až na konci světa."
+25,prediction,"Вы найдёте деньги в куртке, которую убрали ещё прошлой зимой.","Najdete peníze v bundě, kterou jste uklidili už minulou zimu."
+26,prediction,"В 2027 году ты встретишь человека, который изменит твою жизнь. Возможно, это будет хороший мастер маникюра.","V roce 2027 potkáš někoho, kdo ti změní život. Možná to bude někdo, kdo dělá skvělou manikúru."
+27,prediction,В этом году тебя ждёт много открытий… открытий бутылок с шампанским.,Letos tě čeká spousta objevů… a ještě víc otevírání lahví šampaňského.
+28,prediction,В новом году все твои проблемы будут решаться легко. Кроме одной: куда поехать в отпуск?,V novém roce hravě vyřešíš všechny problémy. Až na jeden: kam jet na dovolenou?
+29,prediction,Тебя ждёт финансовая стабильность! Деньги будут приходить регулярно. И… уходить тоже.,Čeká tě finanční stabilita! Peníze budou chodit pravidelně. A… stejně pravidelně budou mizet.
+30,prediction,В следующем году ты станешь лучшей версией себя. Но старая версия тоже была очень даже ничего!,Příští rok se staneš nejlepší verzí sebe sama. Ale ani ta stará nebyla vůbec špatná!
+31,task,"Поздравь всех с Новым годом, обязательно используя слова: «имба», «6–7» и «могну».","Popřej všem šťastný nový rok a použij při tom výrazy „topovka“, „6–7“ a „já to dám“."
+32,task,"Поздравь всех с Новым годом, используя три слова: «Синяк», «Киркоров» и «Оливье».","Popřej všem šťastný nový rok a použij při tom tři slova: „modřina“, „Kirkorov“ a „Olivier“."
+33,task,"Поздравь всех с Новым годом, используя слова: «коза», «пробка» и «огонь».","Popřej všem šťastný nový rok a použij při tom slova „koza“, „špunt“ a „oheň“."
+34,task,Устрой новогодний флешмоб!,Uspořádej novoroční flash mob!
+35,task,"Расскажи, почему именно ты заслуживаешь подарок от Деда Мороза. У тебя есть 20 секунд, чтобы его убедить!","Řekni, proč si dárek od Dědy Mráze zasloužíš právě ty. Máš 20 sekund na to, abys ho přesvědčil/a!"
+36,task,"Покажи в танце, как ты моешь окна.","Zatanči, jak myješ okna."
+37,task,Расскажи новогодний стишок.,Zarecituj novoroční básničku.
+38,task,"У тебя есть 20 секунд, чтобы найти и показать три жёлтых предмета!","Máš 20 sekund na to, abys našel/našla a ukázal/a tři žluté věci!"
+39,task,Найди и принеси за 20 секунд три круглых предмета!,Najdi a přines do 20 sekund tři kulaté věci!
+40,task,За 20 секунд найди три мягких предмета и принеси их!,Do 20 sekund najdi a přines tři měkké věci!
+41,task,Назови 5 новогодних блюд за 5 секунд.,Vyjmenuj 5 novoročních jídel za 5 sekund.
+42,task,"Поздравь всех с Новым годом голосом Деда Мороза. Чем убедительнее, тем лучше!","Popřej všem šťastný nový rok hlasem Dědy Mráze. Čím přesvědčivěji, tím lépe!"
+43,task,Покажи свой лучший танцевальный move. Все остальные должны его повторить!,Předveď svůj nejlepší taneční pohyb. Všichni ostatní ho musí zopakovat!
+44,task,"За 20 секунд прорекламируй любой предмет, который находится рядом с тобой, так, будто это самый дорогой товар в мире.","Vyber si libovolnou věc, kterou máš po ruce, a za 20 sekund ji představ v reklamě jako nejdražší zboží na světě."
+45,task,"Изобрази новогодний фильм. Все остальные должны угадать, что ты показываешь.","Předveď novoroční film. Ostatní musí uhodnout, který to je."
+46,task,"Придумай самое нелепое желание, которое можно загадать Деду Морозу.",Vymysli to nejabsurdnější přání pro Dědu Mráze.
+47,task,"Спой любую новогоднюю песню, но так, будто ты очень злишься, обиделся или собираешься плакать.","Zazpívej libovolnou novoroční písničku, jako kdybys zuřil/a, urazil/a se nebo měl/a na krajíčku."
+48,task,Назови три факта о себе: два правдивых и один выдуманный. Остальные должны угадать ложь.,"Řekni o sobě tři věci: dvě pravdivé a jednu vymyšlenou. Ostatní musí uhodnout, která je lež."
+49,task,"Представь, что ты ведущая прогноза погоды. Расскажи, какая погода ожидает Прагу в новогоднюю ночь.","Představ si, že uvádíš předpověď počasí. Řekni, jaké počasí čeká Prahu o silvestrovské noci."
+50,task,Выбери пять человек и организуй самое большое новогоднее групповое объятие!,Vyber pět lidí a zorganizuj to největší novoroční skupinové objetí!

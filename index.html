@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новогоднее печенье</title>
+  <link rel="preload" href="cookie-whole.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1 data-i18n="title">Новогоднее печенье</h1>
+      <p class="counter" id="counter" aria-live="polite">Открыто 0 из 50</p>
+    </div>
+    <div class="controls">
+      <div class="lang" role="group" aria-label="Язык / Jazyk">
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-lang="cs" aria-pressed="false">CZ</button>
+      </div>
+      <button type="button" class="btn" id="restartBtn" data-i18n="restart">Начать заново</button>
+      <button type="button" class="btn icon-btn" id="settingsBtn" data-i18n-aria="settings" aria-label="Оформление">⚙️</button>
+    </div>
+  </header>
+
+  <main class="board-wrap" id="boardWrap">
+    <div class="board" id="board" role="group" aria-label="Печеньки"></div>
+  </main>
+
+  <!-- Раскрытая печенька -->
+  <div class="reveal" id="reveal" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cardText">
+    <div class="reveal-top">
+      <div class="lang" role="group" aria-label="Язык / Jazyk">
+        <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang-btn" data-lang="cs" aria-pressed="false">CZ</button>
+      </div>
+    </div>
+    <div class="reveal-stage" id="revealStage">
+      <div class="visual">
+        <video id="openVideo" src="cookie-open.webm" muted playsinline preload="auto" disablepictureinpicture></video>
+        <img id="paperImg" src="cookie-paper.png" alt="" hidden>
+      </div>
+      <article class="card" id="card">
+        <div class="card-head">
+          <img class="card-num" id="cardNum" alt="">
+          <span class="card-cat" id="cardCat"></span>
+        </div>
+        <p class="card-text" id="cardText"></p>
+      </article>
+      <button type="button" class="btn btn-big" id="closeBtn" data-i18n="close">К печенькам</button>
+    </div>
+  </div>
+
+  <!-- Настройки оформления -->
+  <dialog class="dlg" id="settingsDlg" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <h2 id="settingsTitle" data-i18n="settings">Оформление</h2>
+      <label class="field">
+        <span data-i18n="font">Шрифт карточки</span>
+        <select id="fontSelect">
+          <option value="georgia">Georgia</option>
+          <option value="verdana">Verdana</option>
+          <option value="arial">Arial</option>
+        </select>
+      </label>
+      <label class="field">
+        <span><span data-i18n="textSize">Размер текста</span> <output id="textOut">100%</output></span>
+        <input type="range" id="textRange" min="70" max="150" step="5" value="100">
+      </label>
+      <label class="field">
+        <span><span data-i18n="numSize">Размер номерков</span> <output id="numOut">100%</output></span>
+        <input type="range" id="numRange" min="60" max="140" step="5" value="100">
+      </label>
+      <p class="preview" id="fontPreview">Ёлка, щедрый — Děda Mráz, šťastný, přání</p>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="styleResetBtn" data-i18n="styleReset">Сбросить оформление</button>
+        <button type="submit" class="btn btn-primary" data-i18n="done">Готово</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Подтверждение сброса -->
+  <dialog class="dlg" id="confirmDlg" aria-labelledby="confirmText">
+    <form method="dialog">
+      <p id="confirmText" data-i18n="confirm">Начать игру заново?</p>
+      <div class="dlg-actions">
+        <button type="submit" value="cancel" class="btn" data-i18n="cancel">Отмена</button>
+        <button type="submit" value="ok" class="btn btn-primary" data-i18n="confirmOk">Начать заново</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Поздравление -->
+  <dialog class="dlg dlg-congrats" id="congratsDlg" aria-labelledby="congratsText">
+    <form method="dialog">
+      <p class="congrats-emoji" aria-hidden="true">🎄✨🥠✨🎄</p>
+      <p id="congratsText" data-i18n="congrats">Все 50 печенек открыты!</p>
+      <div class="dlg-actions">
+        <button type="submit" class="btn btn-primary" data-i18n="hooray">Ура!</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
