@@ -206,6 +206,10 @@ button { font: inherit; }
   transition: height 0.7s cubic-bezier(.2,.8,.2,1);
 }
 .visual video, .visual img { width: 100%; height: 100%; object-fit: contain; }
+.visual { position: relative; }
+.visual canvas { width: 100%; height: 100%; object-fit: contain; }
+/* Safari: ролик декодируется невидимым, а кадры без зелёного фона рисуются на canvas */
+.visual video.keyed { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .card {
   width: min(1150px, 94vw);
   background: var(--cream);

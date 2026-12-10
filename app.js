@@ -184,6 +184,71 @@
   var videoFailed = false;
   video.addEventListener('error', function () { videoFailed = true; });
 
+  // ---------- Прозрачный фон ролика ----------
+  // Chrome и Firefox понимают прозрачность в WebM. Safari её игнорирует и показывает
+  // зелёную подложку — тогда убираем зелёный цвет сами, рисуя кадры на canvas.
+  var keyCanvas = document.getElementById('keyCanvas');
+  var keyCtx = null;
+  var isSafari = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent);
+  var alphaMode = null; // 'native' | 'key' | 'none'
+  var simulateGreen = false;
+  function detectAlpha() {
+    if (alphaMode) return alphaMode;
+    if (video.readyState < 2) return isSafari ? 'key' : 'native'; // ещё не знаем точно
+    try {
+      var c = document.createElement('canvas');
+      c.width = c.height = 4;
+      var x = c.getContext('2d');
+      x.drawImage(video, 0, 0, 4, 4);
+      var d = x.getImageData(0, 0, 1, 1).data; // угол кадра — это фон
+      alphaMode = (d[3] > 128 && d[1] > d[0] + 60 && d[1] > d[2] + 60) ? 'key' : 'native';
+    } catch (e) {
+      // Кадр нельзя прочитать (например, файл открыт с диска): в Safari показываем картинку
+      alphaMode = isSafari ? 'none' : 'native';
+    }
+    return alphaMode;
+  }
+  video.addEventListener('loadeddata', detectAlpha);
+
+  function drawKeyed() {
+    var w = video.videoWidth, h = video.videoHeight;
+    if (!w || !h) return true;
+    if (!keyCtx) keyCtx = keyCanvas.getContext('2d', { willReadFrequently: true });
+    if (keyCanvas.width !== w || keyCanvas.height !== h) { keyCanvas.width = w; keyCanvas.height = h; }
+    keyCtx.clearRect(0, 0, w, h);
+    if (simulateGreen) { keyCtx.fillStyle = '#16c82c'; keyCtx.fillRect(0, 0, w, h); } // только для проверки
+    keyCtx.drawImage(video, 0, 0, w, h);
+    var img;
+    try { img = keyCtx.getImageData(0, 0, w, h); } catch (e) { return false; }
+    var d = img.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var r = d[i], g = d[i + 1], b = d[i + 2];
+      var m = r > b ? r : b;
+      var diff = g - m;
+      if (diff > -6) {
+        var a = 1 - (diff + 6) / 60;
+        a = a > 0 ? a * a : 0;
+        var avg = (r + b) >> 1;
+        d[i + 1] = avg < g ? avg : g; // убираем зелёный отсвет по краям и в тенях
+        d[i + 3] = a * d[i + 3];
+      }
+    }
+    keyCtx.putImageData(img, 0, 0);
+    return true;
+  }
+  var keyLoopId = 0;
+  function startKeyLoop() {
+    var id = ++keyLoopId;
+    function step() {
+      if (id !== keyLoopId || reveal.hidden) return;
+      if (!drawKeyed()) { alphaMode = 'none'; showStatic(); return; }
+      if (video.ended) return;
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function stopKeyLoop() { keyLoopId++; }
+
   function numSrc(n) { return 'number-' + (n < 10 ? '0' : '') + n + '.png'; }
   function t() { return I18N[state.lang]; }
   function isOpened(n) { return state.opened.indexOf(n) !== -1; }
@@ -300,18 +365,23 @@
     reveal.hidden = false;
     document.body.style.overflow = 'hidden';
 
-    var wantVideo = first && videoUsable && !videoFailed && !(reduceMotion && reduceMotion.matches);
+    var wantVideo = first && videoUsable && !videoFailed && detectAlpha() !== 'none' && !(reduceMotion && reduceMotion.matches);
     if (wantVideo) playVideo(); else showStatic();
   }
 
   function playVideo() {
     paperImg.hidden = true;
     video.hidden = false;
+    var keyed = detectAlpha() === 'key';
+    video.classList.toggle('keyed', keyed);
+    keyCanvas.hidden = !keyed;
+    if (keyed && keyCtx) keyCtx.clearRect(0, 0, keyCanvas.width, keyCanvas.height);
     try { video.currentTime = 0; } catch (e) {}
     reveal.focus();
     var p;
     try { p = video.play(); } catch (e) { showStatic(); return; }
     if (p && p.catch) p.catch(function () { if (!isShown()) showStatic(); });
+    if (keyed) startKeyLoop();
 
     // Ждём, пока перемотка в начало действительно применится, и только потом следим за временем
     var sawStart = false;
@@ -345,8 +415,10 @@
   function showStatic() {
     clearTimeout(startTimer);
     cancelAnimationFrame(watchRaf);
+    stopKeyLoop();
     try { video.pause(); } catch (e) {}
     video.hidden = true;
+    keyCanvas.hidden = true;
     paperImg.hidden = false;
     reveal.classList.add('static');
     showCard();
@@ -356,6 +428,7 @@
     if (currentN == null) return;
     clearTimeout(startTimer);
     cancelAnimationFrame(watchRaf);
+    stopKeyLoop();
     try { video.pause(); video.currentTime = 0; } catch (e) {}
     reveal.hidden = true;
     reveal.classList.remove('shown', 'static');
@@ -465,6 +538,8 @@
   // Для проверки из консоли
   window.__fortuneGame = {
     state: function () { return JSON.parse(JSON.stringify(state)); },
+    alphaMode: function () { return alphaMode; },
+    simulateSafari: function () { alphaMode = 'key'; simulateGreen = true; },
     storageAvailable: !!storage
   };
 })();
